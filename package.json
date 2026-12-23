@@ -1,0 +1,86 @@
+{
+  "name": "win12",
+  "version": "12.0.0",
+  "description": "Win 12 — фан-концепт настольной системы с настоящим браузером и помощником Кружок",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "get-model": "node scripts/get-model.js",
+    "postinstall": "node scripts/get-model.js",
+    "dist": "electron-builder",
+    "dist:mac": "electron-builder --mac",
+    "dist:win": "electron-builder --win"
+  },
+  "devDependencies": {
+    "@resvg/resvg-js": "^2.6.2",
+    "electron": "^39.0.0",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "vosk-browser": "^0.0.8"
+  },
+  "productName": "Win 12",
+  "build": {
+    "appId": "com.win12.concept",
+    "productName": "Win 12",
+    "files": [
+      "main.js",
+      "preload.js",
+      "win12.html",
+      "krug.js",
+      "models/**",
+      "node_modules/vosk-browser/dist/**",
+      "package.json"
+    ],
+    "asarUnpack": [
+      "models/**"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "dmg",
+          "arch": [
+            "arm64",
+            "x64"
+          ]
+        }
+      ],
+      "category": "public.app-category.entertainment",
+      "icon": "build/icon.png",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Кружок слушает фразу «Привет, Кружок»",
+        "NSCameraUsageDescription": "Сайты могут попросить камеру"
+      }
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        },
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "shortcutName": "Win 12"
+    },
+    "portable": {
+      "artifactName": "Win12-Portable-${version}.exe"
+    },
+    "artifactName": "Win12-${version}-${os}-${arch}.${ext}"
+  }
+}

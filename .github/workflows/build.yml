@@ -20,10 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Иконка
-        run: node -e "const fs=require('fs');fs.writeFileSync('build/icon.png',Buffer.from(fs.readFileSync('build/icon.b64','utf8'),'base64'))"
       - name: Установка (скачивает и голосовую модель Кружка)
         run: npm install --no-audit --no-fund
+      - name: Иконка
+        run: node scripts/make-icon.js
       - name: Сборка Mac (.dmg)
         if: runner.os == 'macOS'
         run: npx electron-builder --mac --publish never
