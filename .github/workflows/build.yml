@@ -1,0 +1,47 @@
+name: Сборка Win 12
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Иконка
+        run: node -e "const fs=require('fs');fs.writeFileSync('build/icon.png',Buffer.from(fs.readFileSync('build/icon.b64','utf8'),'base64'))"
+      - name: Установка (скачивает и голосовую модель Кружка)
+        run: npm install --no-audit --no-fund
+      - name: Сборка Mac (.dmg)
+        if: runner.os == 'macOS'
+        run: npx electron-builder --mac --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: false
+      - name: Сборка Windows (.exe)
+        if: runner.os == 'Windows'
+        run: npx electron-builder --win --publish never
+      - uses: actions/upload-artifact@v4
+        with:
+          name: win12-${{ runner.os }}
+          path: |
+            dist/*.dmg
+            dist/*.exe
+      - name: Выложить в релиз
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/*.dmg
+            dist/*.exe
