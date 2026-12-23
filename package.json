@@ -1,6 +1,6 @@
 {
   "name": "win12",
-  "version": "12.0.0",
+  "version": "12.0.1",
   "description": "Win 12 — фан-концепт настольной системы с настоящим браузером и помощником Кружок",
   "main": "main.js",
   "scripts": {
@@ -54,7 +54,8 @@
       "extendInfo": {
         "NSMicrophoneUsageDescription": "Кружок слушает фразу «Привет, Кружок»",
         "NSCameraUsageDescription": "Сайты могут попросить камеру"
-      }
+      },
+      "artifactName": "Win12-MAC-${version}-${arch}.${ext}"
     },
     "win": {
       "target": [
@@ -76,11 +77,11 @@
     "nsis": {
       "oneClick": false,
       "allowToChangeInstallationDirectory": true,
-      "shortcutName": "Win 12"
+      "shortcutName": "Win 12",
+      "artifactName": "Win12-WIN-${version}-Setup.${ext}"
     },
     "portable": {
-      "artifactName": "Win12-Portable-${version}.exe"
-    },
-    "artifactName": "Win12-${version}-${os}-${arch}.${ext}"
+      "artifactName": "Win12-WIN-${version}-Portable.${ext}"
+    }
   }
 }
